@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mortgages on Generational Wealth · Block Wall Street</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1128; --navy-2:#101A38; --navy-3:#182448;
+    --gold:#D4AF37; --gold-bright:#F0C64C;
+    --green:#4CC98A; --red:#E06666;
+    --ink:#E8EAF2; --ink-dim:#9AA3BC;
+    --line:rgba(212,175,55,.22);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--navy);color:var(--ink);font-family:'Barlow',sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  .gold{color:var(--gold-bright)}
+
+  header{padding:72px 0 54px;background:radial-gradient(ellipse 120% 90% at 50% -10%, #1B2A55 0%, var(--navy) 62%);border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7.4vw,76px);line-height:.98;letter-spacing:.015em;color:#fff}
+  .sub{margin-top:18px;max-width:660px;font-size:18px;color:var(--ink-dim)}
+  .identity{margin-top:26px;display:inline-block;font-family:'DM Mono',monospace;font-size:15px;color:var(--gold-bright);border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:rgba(212,175,55,.06)}
+  .identity .eq{color:var(--ink-dim);padding:0 6px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,17,40,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:0;padding-bottom:0;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;font-family:'DM Mono',monospace;font-size:12.5px;letter-spacing:.04em;color:var(--ink-dim);text-decoration:none;padding:14px 12px;border-bottom:2px solid transparent;white-space:nowrap}
+  nav a:hover{color:var(--gold-bright)}
+  nav a:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+  main{padding-bottom:20px}
+  section{padding:58px 0 30px;border-bottom:1px solid rgba(212,175,55,.12)}
+  .sec-tag{font-family:'DM Mono',monospace;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spacing:.015em;color:#fff;margin-bottom:18px}
+  h3{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:.03em;color:var(--gold-bright);margin:30px 0 10px}
+  section p{margin-bottom:14px}
+  section p strong{color:#fff}
+  ul.plain{margin:0 0 14px 20px}
+  ul.plain li{margin-bottom:8px}
+  ul.plain li strong{color:#fff}
+  ol.steps{margin:0 0 14px 0;list-style:none;counter-reset:step}
+  ol.steps li{counter-increment:step;position:relative;padding:0 0 18px 54px;margin:0}
+  ol.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:'DM Mono',monospace;font-size:14px;color:var(--gold-bright);border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--navy-2)}
+  ol.steps li::after{content:"";position:absolute;left:19px;top:40px;bottom:4px;width:1px;background:rgba(212,175,55,.18)}
+  ol.steps li:last-child::after{display:none}
+  ol.steps h4{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.04em;color:#fff;margin-bottom:4px}
+  ol.steps p{font-size:15px;color:var(--ink-dim);margin-bottom:0}
+  ol.steps p b{color:#fff}
+
+  .callout{border-left:3px solid var(--gold);background:var(--navy-2);border-radius:0 10px 10px 0;padding:16px 18px;margin:20px 0}
+  .callout .label{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+  .callout p{margin:0;font-size:15.5px}
+  .callout.warn{border-left-color:var(--red)}
+  .callout.warn .label{color:var(--red)}
+  .callout.win{border-left-color:var(--green)}
+  .callout.win .label{color:var(--green)}
+
+  .vocab{background:var(--navy-2);border:1px solid var(--line);border-radius:10px;padding:18px;margin:20px 0}
+  .vocab .label{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .vocab dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px}
+  .vocab dt{font-family:'DM Mono',monospace;font-size:13.5px;color:var(--gold-bright);white-space:nowrap}
+  .vocab dd{font-size:14.5px;color:var(--ink-dim)}
+  @media(max-width:560px){.vocab dl{grid-template-columns:1fr}.vocab dd{margin-bottom:6px}}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--navy-2);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .card h4{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.04em;color:#fff;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--ink-dim);margin-bottom:0}
+  .card p b{color:#fff}
+  .card.good{border-color:rgba(76,201,138,.4)}
+  .card.good h4{color:var(--green)}
+  .card.bad{border-color:rgba(224,102,102,.4)}
+  .card.bad h4{color:var(--red)}
+
+  .numbers{background:var(--navy-2);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0;font-family:'DM Mono',monospace}
+  .numbers .label{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .numbers .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed rgba(212,175,55,.16);font-size:14px}
+  .numbers .row:last-child{border-bottom:none}
+  .numbers .k{color:var(--ink-dim)}
+  .numbers .v{color:#fff;text-align:right}
+  .numbers .v.gold{color:var(--gold-bright)}
+  .numbers .v.green{color:var(--green)}
+  .numbers .v.red{color:var(--red)}
+
+  table.cmp{width:100%;border-collapse:collapse;margin:20px 0;font-size:14.5px}
+  table.cmp th{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.cmp td{padding:10px 12px;border-bottom:1px solid rgba(212,175,55,.12);color:var(--ink-dim);vertical-align:top}
+  table.cmp td:first-child{color:#fff;font-weight:600}
+  table.cmp tr:last-child td{border-bottom:none}
+
+  .timer{margin:22px 0;background:var(--navy-2);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .timer .label{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .timer svg{width:100%;height:auto;display:block}
+
+  .quiz{background:var(--navy-2);border:1px solid var(--line);border-radius:12px;padding:22px;margin:30px 0 10px}
+  .quiz .qz-tag{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .q{margin-bottom:20px}
+  .q:last-child{margin-bottom:0}
+  .q .stem{font-weight:600;color:#fff;margin-bottom:10px;font-size:15.5px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;font-family:'Barlow',sans-serif;font-size:14.5px;color:var(--ink);background:var(--navy-3);border:1px solid rgba(212,175,55,.18);border-radius:8px;padding:11px 14px;cursor:pointer;transition:border-color .15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .opt.correct{border-color:var(--green);background:rgba(76,201,138,.12);color:#fff}
+  .opt.wrong{border-color:var(--red);background:rgba(224,102,102,.10)}
+  .opt:disabled{cursor:default}
+  .explain{display:none;margin-top:10px;font-size:14.5px;color:var(--ink-dim);border-left:2px solid var(--gold);padding-left:12px}
+  .explain.show{display:block}
+
+  footer{padding:44px 0 60px;text-align:center}
+  footer .brand{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.08em;color:var(--gold-bright)}
+  footer p{font-size:13.5px;color:var(--ink-dim);max-width:680px;margin:10px auto 0}
+
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Block Wall Street · Generational Wealth Series</div>
+    <h1>Mortgages on<br><span class="gold">Generational Wealth</span></h1>
+    <p class="sub">The mortgage — the machine that built the last century's family wealth — has been rebuilt on-chain. The asset isn't a house anymore. It's Bitcoin. Put a down payment on BTC, pay it off monthly at today's locked price, and own every sat at the end.</p>
+    <div class="identity">$162 DOWN <span class="eq">=</span> $8,100 OF BTC <span class="eq">·</span> FIXED PAYMENTS <span class="eq">·</span> NO PRICE LIQUIDATIONS</div>
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#s1">01 · The Rebuild</a>
+    <a href="#s2">02 · The Numbers</a>
+    <a href="#s3">03 · Open One</a>
+    <a href="#s4">04 · The Timer</a>
+    <a href="#s5">05 · Strategies</a>
+    <a href="#s6">06 · CMP &amp; Beyond</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= SECTION 1 ================= -->
+  <section id="s1">
+    <div class="sec-tag">Section 01</div>
+    <h2>The Mortgage, Rebuilt for Bitcoin</h2>
+    <p>A mortgage is one idea: <strong>own something big now, pay for it slowly, let time do the heavy lifting.</strong> Small down payment, a lender fronts the rest, the asset itself secures the loan, and fixed payments retire the balance over years. For a century that machine ran on houses — and home equity became the backbone of American family wealth.</p>
+    <p>MortgageFi takes that exact primitive and points it at digital assets. <strong>Instead of a house, it's Bitcoin. Instead of a bank, it's on-chain capital. Instead of a title company holding escrow, it's a smart contract.</strong> You make a down payment, the protocol acquires the asset and holds it in smart contract custody, and you make regular fixed payments in USD stablecoins over a term you choose — up to 30 years. Pay it off (early, anytime) and the asset releases to your wallet. Every sat, yours.</p>
+    <ul class="plain">
+      <li><strong>No credit checks. No application forms.</strong> The gatekeeping layer of the old machine simply doesn't exist. A wallet is the whole application.</li>
+      <li><strong>No price-based liquidations.</strong> Unlike Aave-style lending or perps, there's no health factor watching a chart. A crash cannot kill your position. Only missed payments can.</li>
+      <li><strong>Fixed terms, flexible repayments.</strong> Pay any amount, any time — each payment resets your countdown. Exit early whenever you want via the Early Repayment Fee.</li>
+      <li><strong>Live today:</strong> Bitcoin (cbBTC against USDC on Base) and Ethereum (WETH against USDC on Ethereum mainnet). Lenders deposit stablecoins into shared pools; borrowers mortgage against them.</li>
+    </ul>
+    <div class="callout">
+      <div class="label">Why This Needs a Blockchain</div>
+      <p>The old machine needed banks, underwriters, appraisers, escrow agents, and courts to enforce it. A smart contract replaces the entire stack: it custodies the asset, tracks every payment, enforces the schedule, and releases ownership automatically — with no human able to change the terms mid-loan. <b>The rules you sign are the rules you get, for up to 30 years.</b> That is decentralized finance doing something TradFi structurally cannot: a mortgage with no loan officer deciding who qualifies.</p>
+    </div>
+    <div class="vocab">
+      <div class="label">Vocab Check</div>
+      <dl>
+        <dt>DOWN PAYMENT</dt><dd>Your upfront deposit — as low as 2% of the borrowed amount. It also sets your leverage.</dd>
+        <dt>CUSTODY</dt><dd>The smart contract holds the mortgaged BTC until the loan is fully repaid.</dd>
+        <dt>FIXED TERM</dt><dd>The loan's lifespan — up to 30 years — with payments in USD stablecoins.</dd>
+        <dt>ERF</dt><dd>Early Repayment Fee: a flat 1% cost to close the loan ahead of schedule, anytime.</dd>
+      </dl>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 01</div>
+      <div class="q">
+        <div class="stem">1. In a MortgageFi loan, who holds the Bitcoin during the loan term?</div>
+        <div class="opts">
+          <button class="opt" data-x>The borrower, in their own wallet</button>
+          <button class="opt" data-c>A smart contract holds it in custody until the final payment releases it to the borrower</button>
+          <button class="opt" data-x>A licensed custodial bank chosen by the lender</button>
+        </div>
+        <div class="explain">The smart contract is the escrow. It custodies the asset, enforces the payment schedule, and releases ownership automatically when the loan is settled — no intermediary can touch it or change the terms.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. What is the only thing that can end a MortgageFi position against your will?</div>
+        <div class="opts">
+          <button class="opt" data-x>A sharp drop in the asset's price</button>
+          <button class="opt" data-x>The lender deciding to recall the loan</button>
+          <button class="opt" data-c>Missing payments until the repayment timer runs out</button>
+        </div>
+        <div class="explain">There are no price-based liquidations and no margin calls. Volatility can't force you out. Only payment failure can — which is exactly how a traditional mortgage behaves.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2 ================= -->
+  <section id="s2">
+    <div class="sec-tag">Section 02</div>
+    <h2>The Numbers — $162 Controls $8,100 of Bitcoin</h2>
+    <p>Here's what makes this machine remarkable. Most DeFi lending is <strong>over-collateralized</strong>: to borrow $20,000 you might have to lock up $30,000 — you must already be rich in crypto to use it. MortgageFi is <strong>under-collateralized</strong>: your down payment can be as little as <strong>2% of the borrowed amount</strong>. That's up to <strong>50x leverage with zero liquidation risk</strong> — a combination that doesn't exist anywhere else in finance, on-chain or off.</p>
+
+    <div class="numbers">
+      <div class="label">The Core Example · A Bitcoin Mortgage</div>
+      <div class="row"><span class="k">Bitcoin you want to own</span><span class="v">$8,100 worth</span></div>
+      <div class="row"><span class="k">Down payment (2%)</span><span class="v gold">$162</span></div>
+      <div class="row"><span class="k">Price locked at</span><span class="v">Today's level, for the whole term</span></div>
+      <div class="row"><span class="k">Repayment</span><span class="v">Fixed monthly, USD stablecoins</span></div>
+      <div class="row"><span class="k">Term</span><span class="v">Your choice — up to 30 years</span></div>
+      <div class="row"><span class="k">Liquidation price</span><span class="v green">None. Doesn't exist.</span></div>
+      <div class="row"><span class="k">At the finish line</span><span class="v green">The BTC releases to your wallet — yours outright</span></div>
+    </div>
+
+    <p>Compare the same goal across systems. Say you want $8,100 of exposure:</p>
+    <div class="grid2">
+      <div class="card bad">
+        <h4>Aave-Style DeFi Loan</h4>
+        <p>Lock up roughly <b>$12,150+</b> (150% collateral) to borrow $8,100. You need more money than you're borrowing — leverage for people who already have capital.</p>
+      </div>
+      <div class="card good">
+        <h4>MortgageFi</h4>
+        <p>Deposit <b>$162</b>. Control $8,100 of BTC at a locked price. Pay it down monthly like a house note. This is leverage for people with <b>income</b>, not capital — which is the whole point of a mortgage.</p>
+      </div>
+    </div>
+
+    <h3>Price Lock-In: Tomorrow's Bitcoin at Today's Price</h3>
+    <p>The moment your mortgage contract is created, your acquisition price is frozen. If Bitcoin runs over the next decade, you're still paying off a loan priced at the old level — the entire upside above your lock accrues to <em>you</em>, not the lender. This is the same mechanic that made the 30-year fixed mortgage the great wealth builder of the last century: <strong>secure tomorrow's asset at today's price, then let appreciation and time do the work.</strong></p>
+    <div class="callout win">
+      <div class="label">The Double Engine</div>
+      <p>Your payments are fixed in USD — and the dollar's purchasing power declines over time. So while your Bitcoin appreciates on one side, the <b>real cost of your payments shrinks</b> on the other. You are long the hardest asset and short the melting one, simultaneously, in a single position. Families who took fixed mortgages in the 1970s ran this exact trade on houses without knowing it. This time it's deliberate.</p>
+    </div>
+    <p>And notice the supply-side effect: every asset locked in a mortgage contract is <strong>removed from circulation for the life of the loan</strong> — potentially decades. As more borrowers open long-term positions, more supply is structurally locked away. Demand comes and goes; removed supply compounds. That's the same reason the Fannie Mae-era recognition of Bitcoin in mortgage underwriting matters: the mortgage machine doesn't just express conviction in an asset — it <em>locks the asset up</em>.</p>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 02</div>
+      <div class="q">
+        <div class="stem">1. What's the minimum down payment on a MortgageFi loan, and what leverage does it imply?</div>
+        <div class="opts">
+          <button class="opt" data-x>20% down — 5x leverage</button>
+          <button class="opt" data-c>2% down — up to 50x leverage, with no liquidation risk</button>
+          <button class="opt" data-x>150% collateral — no leverage at all</button>
+        </div>
+        <div class="explain">2% of the borrowed amount. $162 controls $8,100 of BTC. The 150% figure is the over-collateralization standard on typical DeFi platforms — the model MortgageFi inverts.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. What does "price lock-in" mean for a borrower?</div>
+        <div class="opts">
+          <button class="opt" data-c>The acquisition price is frozen at contract creation — all appreciation above it belongs to the borrower</button>
+          <button class="opt" data-x>The interest rate adjusts with the market each month</button>
+          <button class="opt" data-x>The protocol guarantees Bitcoin's price won't fall</button>
+        </div>
+        <div class="explain">You secure tomorrow's Bitcoin at today's price. The lock protects your cost basis, not the market price — BTC can still fall, but your upside above the lock is entirely yours.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3 ================= -->
+  <section id="s3">
+    <div class="sec-tag">Section 03</div>
+    <h2>How to Open a Bitcoin Mortgage — Step by Step</h2>
+    <p>The entire process takes minutes. No paperwork, no approval wait, no one reviewing your file. Here's the walkthrough:</p>
+    <ol class="steps">
+      <li>
+        <h4>Connect Your Wallet</h4>
+        <p>Head to the MortgageFi app and connect a Web3 wallet. Your wallet <b>is</b> the application — there's nothing to fill out and no one to approve you. You'll need USD stablecoins for the down payment and future repayments.</p>
+      </li>
+      <li>
+        <h4>Choose Your Market</h4>
+        <p>Browse the markets page and pick your pool. <b>Bitcoin runs as cbBTC against USDC on Base</b> (low fees — ideal for regular monthly payments); Ethereum runs as WETH against USDC on mainnet. Each vault is an independent pool with its own capacity.</p>
+      </li>
+      <li>
+        <h4>Set Your Down Payment — This Is Your Leverage Dial</h4>
+        <p>Choose how much BTC to mortgage and how much to put down, anywhere from 2% up. <b>You set the leverage; the protocol doesn't set it for you.</b> More down = smaller loan balance and cheaper payments. Less down = maximum capital efficiency. $162 down on $8,100 of BTC is the 2% floor.</p>
+      </li>
+      <li>
+        <h4>Check the Lending Price Before You Sign</h4>
+        <p>The contract screen displays <b>the exact price at which MortgageFi is lending you the asset</b>. The protocol uses an internal valuation model based on its acquisition cost — not a live market oracle — so this number can differ slightly from the spot price on your exchange app. This is your locked price. Read it. It's also visible later in the dashboard's <b>Loan Info</b> tab.</p>
+      </li>
+      <li>
+        <h4>Create the Contract</h4>
+        <p>Confirm the transaction. The protocol acquires the BTC and locks it in smart contract custody, and your mortgage goes live. Your locked price, balance, schedule, and payment timer are now fixed — <b>no one can change these terms for the life of the loan.</b></p>
+      </li>
+      <li>
+        <h4>Make Your Payments — Watch the Dashboard</h4>
+        <p>Pay in USD stablecoins: any amount, any time, and <b>each payment resets your repayment countdown</b>. The dashboard shows your loan, a live <b>PnL indicator</b>, and your payment status. Treat it like a house note: pay monthly, pay early in the window, never ride the timer.</p>
+      </li>
+      <li>
+        <h4>Finish — Or Exit Early</h4>
+        <p>Two ways out, both on your terms. <b>Pay the full term:</b> the final payment releases the BTC from custody to your wallet. <b>Or repay early, anytime:</b> settle the remaining balance plus a flat <b>1% Early Repayment Fee</b>, and the BTC plus your original deposit come back to you immediately. Either way, you own every sat.</p>
+      </li>
+    </ol>
+    <div class="callout">
+      <div class="label">Pro Habit</div>
+      <p>Set a recurring reminder and keep 2–3 months of payments sitting in stablecoins in the same wallet. The machine rewards boring consistency — the next section explains exactly why.</p>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 03</div>
+      <div class="q">
+        <div class="stem">1. Why should you check the lending price on the contract screen instead of your exchange app?</div>
+        <div class="opts">
+          <button class="opt" data-c>MortgageFi prices from an internal valuation model, so your locked price can differ from spot market price</button>
+          <button class="opt" data-x>Exchange prices are always wrong</button>
+          <button class="opt" data-x>The contract screen shows the price after fees only</button>
+        </div>
+        <div class="explain">The internal model prices off the protocol's acquisition cost rather than a live oracle — part of how it stays oracle-manipulation-resistant. Your real cost basis is the number on the contract screen and in the Loan Info tab.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. What sets your leverage on a MortgageFi loan?</div>
+        <div class="opts">
+          <button class="opt" data-x>The protocol assigns it based on your wallet history</button>
+          <button class="opt" data-c>You do — by choosing your down payment percentage, from 2% (50x) upward</button>
+          <button class="opt" data-x>The lender pool votes on it weekly</button>
+        </div>
+        <div class="explain">The down payment is the leverage dial, and it's entirely in the borrower's hands. More down means smaller payments and a bigger cushion; the 2% floor is maximum capital efficiency.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4 ================= -->
+  <section id="s4">
+    <div class="sec-tag">Section 04</div>
+    <h2>The Timer — Where the Risk Actually Lives</h2>
+    <p>MortgageFi removed price risk from the position. It did not remove risk. It <strong>moved</strong> it — from the market's behavior to yours. Every loan runs on a repayment timer, and understanding it is the single most important thing in this course.</p>
+    <ul class="plain">
+      <li><strong>Each payment resets the countdown.</strong> Pay anything, the clock restarts.</li>
+      <li><strong>Default arms at 45 days</strong> after your last outstanding repayment was due. Technically you could pay on day 44 every cycle. Do not live like that.</li>
+      <li><strong>Anyone can pull the trigger.</strong> Once the timer hits zero, defaulting your contract becomes permissionless — any user can trigger it, and they're economically motivated to (defaulted funds boost yield for the lender side). Assume it happens the moment it can.</li>
+      <li><strong>Default is total.</strong> Everything in the contract — your down payment, every installment you've made, and the asset itself — returns to the protocol. <b style="color:var(--red)">There is no refund and no partial recovery. None.</b></li>
+    </ul>
+
+    <div class="timer">
+      <div class="label">The Repayment Countdown</div>
+      <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline showing the 45 day repayment window from payment made to permissionless default">
+        <line x1="40" y1="70" x2="720" y2="70" stroke="rgba(212,175,55,.35)" stroke-width="2"/>
+        <circle cx="60" cy="70" r="9" fill="#4CC98A"/>
+        <text x="60" y="42" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#4CC98A">DAY 0</text>
+        <text x="60" y="102" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">Payment made</text>
+        <text x="60" y="118" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">timer resets</text>
+        <circle cx="330" cy="70" r="7" fill="#F0C64C"/>
+        <text x="330" y="42" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#F0C64C">DAY ~30</text>
+        <text x="330" y="102" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">Where you should</text>
+        <text x="330" y="118" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">already have paid</text>
+        <circle cx="560" cy="70" r="7" fill="#E06666"/>
+        <text x="560" y="42" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#E06666">DAY 44</text>
+        <text x="560" y="102" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">Last possible day</text>
+        <text x="560" y="118" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#9AA3BC">(never plan for this)</text>
+        <circle cx="680" cy="70" r="9" fill="#E06666"/>
+        <line x1="680" y1="55" x2="680" y2="85" stroke="#E06666" stroke-width="2"/>
+        <text x="680" y="42" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#E06666">DAY 45</text>
+        <text x="680" y="102" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#E06666">Default arms —</text>
+        <text x="680" y="118" text-anchor="middle" font-family="Barlow, sans-serif" font-size="12.5" fill="#E06666">anyone can trigger</text>
+      </svg>
+    </div>
+
+    <div class="callout warn">
+      <div class="label">Read This Twice</div>
+      <p>A traditional mortgage foreclosure sells the house and returns your equity after the debt is settled. <b>This machine does not do that.</b> Five years of faithful payments plus your deposit evaporate on day 46 of one missed cycle. The leverage is real, the price lock is real — and so is the discipline requirement. If your income can't reliably cover the payment, size the loan down or don't open it. The borrower's superpower here isn't market timing. It's showing up every month.</p>
+    </div>
+    <p>One more angle: this design is what makes the whole machine work. Because lenders are protected by the timer — not by liquidating you on price wicks — they can offer 50x leverage that survives crashes. The harshness of default is the price of the softness on volatility. Know which trade you're making.</p>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 04</div>
+      <div class="q">
+        <div class="stem">1. What happens to a borrower's funds when their loan defaults?</div>
+        <div class="opts">
+          <button class="opt" data-x>The deposit is returned but installments are kept</button>
+          <button class="opt" data-x>The asset is sold and remaining equity is refunded, like a foreclosure</button>
+          <button class="opt" data-c>Everything paid in — deposit, all installments, and the asset — is lost with no refund</button>
+        </div>
+        <div class="explain">Total loss, no recovery. This is the sharpest difference from a traditional mortgage, where foreclosure returns your equity after sale. It's why payment discipline is the entire game.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. When can a default be triggered, and by whom?</div>
+        <div class="opts">
+          <button class="opt" data-c>45 days after the last outstanding repayment was due — and by any user, permissionlessly</button>
+          <button class="opt" data-x>Immediately upon a missed payment, by the protocol team only</button>
+          <button class="opt" data-x>After 90 days, by a governance vote</button>
+        </div>
+        <div class="explain">45 days, and the trigger is open to everyone — with a yield incentive to pull it. The safe assumption: the moment default arms, it fires. Never let the timer near zero.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5 ================= -->
+  <section id="s5">
+    <div class="sec-tag">Section 05</div>
+    <h2>Stress Test &amp; Strategies</h2>
+    <h3>The Flash Crash Test: Alice vs. Bob</h3>
+    <p>Alice and Bob each hold 1 ETH and want more exposure. Alice opens a 3x leveraged long on a perp platform — her ETH as margin, a liquidation price stalking her, and a variable funding rate that can turn unsustainable at any time. Bob opens a MortgageFi loan for 2 additional ETH with fixed USD payments. Then ETH flash-crashes 25%.</p>
+    <div class="grid2">
+      <div class="card bad">
+        <h4>Alice · Perp Platform</h4>
+        <p>The crash pushes her position under-collateralized. The engine liquidates her automatically, mid-wick. <b>She loses everything</b> — and the price recovering an hour later doesn't bring it back.</p>
+      </div>
+      <div class="card good">
+        <h4>Bob · MortgageFi</h4>
+        <p>The crash changes nothing. No health factor is watching. He makes his regular USD payment and <b>keeps his full 3 ETH position</b> through the storm — his conviction, not the candle, decides the outcome.</p>
+      </div>
+    </div>
+    <p>That's the structural insight: on a perp platform, <strong>the market decides</strong> whether you keep your position. On MortgageFi, <strong>you decide</strong> — through payment discipline. Volatility risk is exchanged for commitment risk. And the costs are knowable: no funding rate roulette, just a fixed schedule you can read on day one.</p>
+
+    <h3>The Long Play — The Digital Property Loan</h3>
+    <p>This is what the machine was designed for: a trad-fi-comparable mortgage on an asset you believe in for decades. Built for people with <strong>regular monthly income</strong> — you secure tomorrow's Bitcoin at today's price, make fixed payments from your paycheck like a house note, and let appreciation plus dollar debasement compound in your favor for years. This is the wage-earner's path to a serious Bitcoin position: accumulation by discipline, not by lump sum.</p>
+
+    <h3>The Short Play — The 45-Day Window</h3>
+    <p>The docs also describe a trader's strategy: open at full 50x when you believe the asset is at least 2% undervalued, watch the dashboard PnL, and if price moves up 2%+ within the ~45 days before your first payment is due, early-repay (1% ERF), take delivery, and sell the spread. Recommended technique: <strong>ladder</strong> several smaller loans instead of one big one, so you can take profit gradually. Settlement capital short? The docs point to flash loans — which tells you exactly who this play is for.</p>
+    <div class="callout warn">
+      <div class="label">Respect the Short Play</div>
+      <p>The comparison table below calls this risk "higher, concentrated" — believe it. It's 50x leverage with a hard deadline: if the move doesn't come, your choices are start making full payments on an underwater position or eat the total loss of your deposit. The docs themselves gate it to experienced, flash-loan-comfortable traders. Learn the machine; earn the right to use this mode later, if ever.</p>
+    </div>
+
+    <table class="cmp">
+      <tr><th></th><th>Long Play</th><th>Short Play</th></tr>
+      <tr><td>Time horizon</td><td>Years to decades</td><td>Days to weeks</td></tr>
+      <tr><td>Risk level</td><td>Lower, spread over time</td><td>Higher, concentrated</td></tr>
+      <tr><td>Profit source</td><td>Gradual long-term appreciation</td><td>Quick, market-driven gains</td></tr>
+      <tr><td>Repayment</td><td>Regular scheduled payments</td><td>Single lump-sum early repay</td></tr>
+      <tr><td>Best market</td><td>Steady or gradually rising</td><td>Rapidly rising</td></tr>
+      <tr><td>Primary goal</td><td>Asset accumulation</td><td>Short-term profit</td></tr>
+      <tr><td>Built for</td><td>Stable income + long-term conviction</td><td>Experienced DeFi traders watching the market</td></tr>
+    </table>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 05</div>
+      <div class="q">
+        <div class="stem">1. ETH flash-crashes 25%. What happens to Bob's MortgageFi position?</div>
+        <div class="opts">
+          <button class="opt" data-x>It's partially liquidated to restore collateral ratios</button>
+          <button class="opt" data-c>Nothing — he keeps making fixed USD payments and holds his full position</button>
+          <button class="opt" data-x>His payment increases to cover the lender's loss</button>
+        </div>
+        <div class="explain">No health factor, no liquidation price, no margin call. The crash is irrelevant to the contract. Only his payment behavior matters — which is the whole design.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. Per the strategy comparison, which play carries higher risk — and why?</div>
+        <div class="opts">
+          <button class="opt" data-c>The short play: concentrated 50x risk on a hard ~45-day deadline, versus risk spread over time on the long play</button>
+          <button class="opt" data-x>The long play: more total payments means more total risk</button>
+          <button class="opt" data-x>Neither — the protocol removes all risk from both</button>
+        </div>
+        <div class="explain">Short play risk is "higher, concentrated": maximum leverage plus a timing requirement. The long play spreads risk across years and answers to income discipline, not market timing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6 ================= -->
+  <section id="s6">
+    <div class="sec-tag">Section 06</div>
+    <h2>The CMP, the Roadmap &amp; the Playbook</h2>
+    <h3>The CMP: Bear Protection With Bull Exposure</h3>
+    <p>The Collateralised Mortgage Position is the protocol's most sophisticated instrument — a hedge built entirely out of mortgage parts. Deposit your Bitcoin and open a CMP, and you receive <strong>two things at once</strong>: a Bitcoin mortgage matching your financing amount, plus <strong>98% of your BTC's current USD value in yield-bearing Earn tokens</strong>. You've effectively banked today's price while the position stays alive.</p>
+    <div class="grid2">
+      <div class="card">
+        <h4>Bear Market → Strategic Default</h4>
+        <p>Let the mortgage default <b>on purpose</b>. You release the BTC in the contract but keep the Earn position holding 98% of the old, higher USD value — still earning yield, convertible to stables through the soft-pegged Uniswap v4 pool. <b>You froze your value at the top.</b></p>
+      </div>
+      <div class="card">
+        <h4>Bull Market → Keep Paying</h4>
+        <p>Fund the monthly payments <b>with the yield your Earn position generates</b>, and the BTC inside the mortgage keeps riding the upside. Bitcoin rips further and you want to re-hedge higher? Early-repay (1% ERF), release the BTC, open a fresh CMP at the new price — rolling your protection upward.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <div class="label">Two Kinds of Default — Never Confuse Them</div>
+      <p>In a plain mortgage, default is <b>catastrophic</b>: total loss, no refund. In a CMP, default is a <b>designed exit</b> — because you already extracted 98% of the value upfront into Earn tokens. Same word, opposite outcomes. Before you ever let a timer run down, be absolutely certain which position you're holding.</p>
+    </div>
+    <p>Honest caveat: the CMP hedge is only as strong as the Earn token's peg. The exit assumes Earn redeems near 1:1 for stables — and a deep bear panic is precisely when soft pegs get stress-tested. A hedge with a dependency is still a hedge, but know the dependency.</p>
+
+    <h3>The Roadmap: Gold, Then Everything</h3>
+    <p>Bitcoin and Ethereum are the live markets — and BTC is the flagship. But the machine is asset-agnostic, and the roadmap shows where this goes: <strong>tokenized gold (PAXG)</strong> is next, pointed at a $28 trillion market that is barely 0.02% tokenized today. Beyond that, <strong>tokenized real-world assets</strong> — real estate, treasuries, carbon — from 2026 onward, a $507T asset universe projected to see trillions tokenized by 2030. The pattern to watch: every asset class that gets tokenized becomes mortgageable, and every mortgage locks supply away for years. The machine that built housing wealth is being generalized to <em>everything</em> — and it's permissionless this time.</p>
+
+    <h3>The Generational Wealth Playbook</h3>
+    <ul class="plain">
+      <li><strong>Lead with the long play.</strong> Fixed payments from real income, a term you can sustain, an asset you'd hold for a decade anyway. That's the mortgage being used as designed.</li>
+      <li><strong>Size to your income, not your conviction.</strong> The payment you can make in your worst month is the right payment. More down payment = more cushion.</li>
+      <li><strong>Never ride the timer.</strong> Pay early in every window and keep 2–3 months of payments parked in stablecoins. Day 44 is not a strategy; it's a countdown to zero.</li>
+      <li><strong>Know your position type.</strong> Plain mortgage default = lose everything. CMP default = planned exit. Confusing the two is the most expensive mistake available here.</li>
+      <li><strong>Don't sell — collateralize, and now, mortgage.</strong> The old machine built family wealth on one asset for one approved group. The rebuilt machine takes any wallet, locks in today's price, and hands the keys to whoever shows up every month. Discipline is the down payment on the next generation.</li>
+    </ul>
+    <div class="callout warn">
+      <div class="label">Know Before You Go</div>
+      <p>This is an early-stage protocol: TVL in the hundreds of thousands (not billions), pools frequently at full utilization, and a default mechanic with zero recovery. The Pool model is audited; the P2P Matching Engine arrives later. Start small, learn the machine with an amount you can afford to lose completely, and scale only with experience. Education first, position second — always.</p>
+    </div>
+
+    <div class="quiz" data-quiz>
+      <div class="qz-tag">Checkpoint · Section 06</div>
+      <div class="q">
+        <div class="stem">1. What do you receive when you open a CMP?</div>
+        <div class="opts">
+          <button class="opt" data-x>A stablecoin loan at 150% collateral</button>
+          <button class="opt" data-c>A Bitcoin mortgage matching your financing amount plus 98% of your BTC's USD value in yield-bearing Earn tokens</button>
+          <button class="opt" data-x>An insurance contract that pays out if BTC falls</button>
+        </div>
+        <div class="explain">Both pieces at once: the mortgage keeps your Bitcoin upside alive, while the Earn tokens bank 98% of today's value — the raw materials of the hedge.</div>
+      </div>
+      <div class="q">
+        <div class="stem">2. Why is defaulting a CMP fundamentally different from defaulting a plain mortgage?</div>
+        <div class="opts">
+          <button class="opt" data-x>CMP defaults refund the down payment</button>
+          <button class="opt" data-x>It isn't — default always means total loss</button>
+          <button class="opt" data-c>CMP default is a designed exit: you already hold 98% of the value in Earn tokens, so walking away locks in the hedge</button>
+        </div>
+        <div class="explain">In a CMP, the value was extracted upfront — default releases the mortgaged BTC but keeps your frozen USD value earning yield. In a plain mortgage, default is simply total loss. Same trigger, opposite meanings.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand">BLOCK WALL STREET</div>
+  <p>Mortgages on Generational Wealth · Generational Wealth Series. Educational content only — not financial, investment, or legal advice. MortgageFi is an early-stage DeFi protocol; digital asset mortgages carry real risk including total loss of all funds paid in upon default. Do your own research and never borrow beyond what your income can sustain.</p>
+</footer>
+
+<script>
+document.querySelectorAll('[data-quiz] .q').forEach(function(q){
+  var opts = q.querySelectorAll('.opt');
+  var explain = q.querySelector('.explain');
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      opts.forEach(function(b){ b.disabled = true; });
+      if (btn.hasAttribute('data-c')) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+        q.querySelectorAll('[data-c]').forEach(function(c){ c.classList.add('correct'); });
+      }
+      if (explain) explain.classList.add('show');
+    });
+  });
+});
+</script>
+
+</body>
+</html>
